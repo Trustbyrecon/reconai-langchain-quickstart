@@ -1,0 +1,27 @@
+# Use this workflow when this directory is the ROOT of a standalone GitHub repository.
+# In the recon-ai-trustops monorepo, the active workflow lives at repo root:
+# .github/workflows/reconai-langchain-quickstart.yml
+
+name: quickstart-smoke
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install reconai-langchain from PyPI
+        run: pip install "reconai-langchain[langchain]>=0.1.0"
+      - name: Run examples
+        run: |
+          python examples/01_basic_agent/app.py
+          python examples/02_agent_with_recon/app.py
+          python examples/03_drift_detection/app.py
+          python examples/04_recovery_loop/app.py

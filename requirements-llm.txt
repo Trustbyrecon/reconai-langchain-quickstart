@@ -1,0 +1,4 @@
+# Optional: only for examples/05_real_langchain_agent/app.py (real OpenAI + LangChain).
+# pip install -r requirements-llm.txt
+langchain-core>=0.2.0
+langchain-openai>=0.2.0

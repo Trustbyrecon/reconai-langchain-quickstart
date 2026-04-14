@@ -1,0 +1,2 @@
+# Install from PyPI (public mirror). Pin aligns with reconai-langchain release.
+reconai-langchain[langchain]>=0.1.0

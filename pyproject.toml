@@ -1,0 +1,18 @@
+[project]
+name = "reconai-langchain-quickstart"
+version = "0.0.0"
+description = "Community onboarding examples for reconai-langchain (not published to PyPI)."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "reconai-langchain[langchain]>=0.1.0",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP"]
+# Path bootstrap must run before ``from examples._shared...``
+per-file-ignores = { "examples/**/app.py" = ["E402"] }
