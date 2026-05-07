@@ -8,6 +8,7 @@ on:
   push:
     branches: [main, master]
   pull_request:
+  workflow_dispatch:
 
 jobs:
   smoke:
@@ -16,12 +17,18 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
-          python-version: "3.11"
-      - name: Install reconai-langchain from PyPI
-        run: pip install "reconai-langchain[langchain]>=0.1.0"
+          python-version: "3.10"
+      # Same path as README: requirements.txt pins the adapter (GitHub until PyPI).
+      - name: Install dependencies
+        run: |
+          python -m pip install -U pip
+          pip install -r requirements.txt
+          pip install pytest
       - name: Run examples
         run: |
           python examples/01_basic_agent/app.py
           python examples/02_agent_with_recon/app.py
           python examples/03_drift_detection/app.py
           python examples/04_recovery_loop/app.py
+      - name: Pytest smoke
+        run: python -m pytest -q

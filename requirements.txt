@@ -1,2 +1,2 @@
-# Install from PyPI (public mirror). Pin aligns with reconai-langchain release.
-reconai-langchain[langchain]>=0.1.0
+# Adapter from GitHub until published to PyPI; then pin e.g. reconai-langchain[langchain]>=0.1.0
+reconai-langchain[langchain] @ git+https://github.com/Trustbyrecon/reconai-langchain.git@main

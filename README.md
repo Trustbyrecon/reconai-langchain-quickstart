@@ -1,13 +1,14 @@
 # Recon.AI × LangChain — quickstart
 
-[![CI](https://github.com/Trustbyrecon/reconai-langchain-quickstart/actions/workflows/ci.yml/badge.svg)](https://github.com/Trustbyrecon/reconai-langchain-quickstart/actions/workflows/ci.yml)
-[![PyPI dependency](https://img.shields.io/pypi/v/reconai-langchain.svg)](https://pypi.org/project/reconai-langchain/)
-[![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue)](https://pypi.org/project/reconai-langchain/)
+[![PyPI adapter](https://img.shields.io/badge/pypi%20adapter-pending-lightgrey)](https://github.com/Trustbyrecon/reconai-langchain)
+[![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue)](https://www.python.org/downloads/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 
 See **trust-style signals**, **drift**, and **recovery** on a short example arc—using the same integration shape you would use against a **deployed Recon** backend.
 
 This repo is a **thin onboarding layer**: runnable examples and shareable copy. **Depth of evaluation, policy, and fleet analytics** live in **Recon.AI** and your deployment—not in demo heuristics here.
+
+The **`reconai-langchain` adapter is not on PyPI yet**; installs use the public GitHub package (same as CI). After the first PyPI release, `requirements.txt` will pin the published package and the grey badge above will switch to a version badge.
 
 ## What you get in under five minutes
 
@@ -27,11 +28,18 @@ git clone https://github.com/Trustbyrecon/reconai-langchain-quickstart.git
 cd reconai-langchain-quickstart
 python -m venv .venv
 source .venv/bin/activate   # Windows Git Bash: source .venv/Scripts/activate
+python -m pip install -U pip
 pip install -r requirements.txt
 cp .env.example .env # optional; demos 01–04 use DummyAgent + dry_run
 ```
 
-`requirements.txt` installs **`reconai-langchain[langchain]`** from **PyPI** (see [reconai-langchain](https://pypi.org/project/reconai-langchain/)).
+`requirements.txt` installs **`reconai-langchain[langchain]`** from the **[public adapter repo](https://github.com/Trustbyrecon/reconai-langchain)** until the package is published to PyPI; then it will track the PyPI release (see [reconai-langchain](https://pypi.org/project/reconai-langchain/) once live).
+
+**Run this next** (fastest “aha” — plausible output, visible trust drop):
+
+```bash
+python examples/03_drift_detection/app.py
+```
 
 **Windows:** use forward slashes with `source` under Git Bash; **cmd.exe:** `.venv\Scripts\activate.bat`; **PowerShell:** `.venv\Scripts\Activate.ps1`.
 
@@ -85,4 +93,5 @@ MIT — see [LICENSE](LICENSE).
 
 ## Links
 
-- **Adapter (PyPI + API):** [Trustbyrecon/reconai-langchain](https://github.com/Trustbyrecon/reconai-langchain)
+- **Adapter (source + future PyPI):** [Trustbyrecon/reconai-langchain](https://github.com/Trustbyrecon/reconai-langchain)
+- **CI (quickstart-smoke):** [workflow runs](https://github.com/Trustbyrecon/reconai-langchain-quickstart/actions/workflows/ci.yml) — add the status badge back to this README after the workflow is green on `main`.
